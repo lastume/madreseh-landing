@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = site.seo.title,
+  description = site.seo.description,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://salam-school.example.ir').href;
+const ogImage = new URL(site.seo.ogImage, Astro.site ?? 'https://salam-school.example.ir').href;
+
+// داده‌های ساخت‌یافته برای موتورهای جست‌وجو
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: site.brand.schoolName,
+  alternateName: site.brand.latin,
+  description: site.seo.description,
+  url: canonical,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address,
+    addressCountry: 'IR',
+  },
+  telephone: site.contact.phoneHref.replace('tel:', ''),
+  email: site.contact.email,
+  inLanguage: 'fa-IR',
+};
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.seo.keywords} />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="author" content={site.brand.schoolName} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:locale" content={site.seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Preload primary font weights for fast first paint -->
+    <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- بازگردانی محتوا در نبود جاوااسکریپت: عناصر نمایان‌شونده همیشه دیده شوند -->
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+    <slot />
+    <style>
+      .skip-link {
+        position: fixed;
+        inset-inline-start: 1rem;
+        top: -100px;
+        z-index: 200;
+        background: var(--color-ink-900);
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 1rem;
+      }
+    </style>
+  </body>
+</html>

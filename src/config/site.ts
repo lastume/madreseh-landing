@@ -1,0 +1,66 @@
+/**
+ * ──────────────────────────────────────────────────────────────────────────
+ *  پیکربندی مرکزی سایت — مدرسه سلام
+ *  Central site configuration for the Salam School landing page.
+ *
+ *  همهٔ مقادیر جای‌گزین (placeholder) در همین فایل نگه‌داری می‌شوند تا بعداً
+ *  به‌سادگی با اطلاعات واقعی مدرسه جایگزین شوند.
+ *
+ *  All placeholder destinations live here. Replace the values marked with
+ *  `PLACEHOLDER` once the school provides real URLs / contact details.
+ * ──────────────────────────────────────────────────────────────────────────
+ */
+
+export const site = {
+  /** نام برند برای نمایش */
+  brand: {
+    name: 'سلام‌مدرسه',
+    schoolName: 'مدرسه سلام',
+    latin: 'Salam School',
+    tagline: 'پلتفرم آموزشی اختصاصی مدرسه سلام',
+  },
+
+  /** آدرس‌های فراخوان (CTA) — PLACEHOLDER: با نشانی‌های واقعی جایگزین شوند */
+  links: {
+    /** ورود به پلتفرم (کنش اصلی) */
+    platform: '#', // PLACEHOLDER: https://app.salam-school.ir
+    /** دانلود اپلیکیشن (کنش دوم) */
+    appDownload: '#', // PLACEHOLDER: بازار / مایکت / لینک مستقیم
+    appBazaar: '#', // PLACEHOLDER: https://cafebazaar.ir/app/...
+    appMyket: '#', // PLACEHOLDER: https://myket.ir/app/...
+    appDirect: '#', // PLACEHOLDER: لینک دانلود مستقیم APK
+    /** تماس با مدرسه (کنش سوم) */
+    contact: '#contact',
+  },
+
+  /** اطلاعات تماس — PLACEHOLDER */
+  contact: {
+    phone: '۰۲۱–۱۲۳۴۵۶۷۸', // PLACEHOLDER
+    phoneHref: 'tel:+982112345678', // PLACEHOLDER
+    email: 'info@salam-school.ir', // PLACEHOLDER
+    address: 'تهران، خیابان نمونه، پلاک ۰۰', // PLACEHOLDER
+  },
+
+  /** شبکه‌های اجتماعی — PLACEHOLDER (در صورت نبود، خالی بماند) */
+  social: {
+    instagram: '#', // PLACEHOLDER: https://instagram.com/...
+    telegram: '#', // PLACEHOLDER: https://t.me/...
+    eitaa: '#', // PLACEHOLDER: https://eitaa.com/...
+  },
+
+  /** متادیتای سئو */
+  seo: {
+    title: 'سلام‌مدرسه | پلتفرم آموزشی اختصاصی مدرسه سلام',
+    description:
+      'پلتفرم آموزشی دیجیتال مدرسه سلام؛ تجربه‌ای یکپارچه و منظم برای دانش‌آموزان، معلمان و والدین — مدیریت تکالیف، کلاس‌های آنلاین و آفلاین، سازمان‌دهی منابع و ارتباط مؤثر، همه در یک‌جا.',
+    keywords:
+      'مدرسه سلام, پلتفرم آموزشی, آموزش آنلاین, کلاس آنلاین, مدیریت تکالیف, مدرسه دیجیتال, یادگیری الکترونیکی',
+    locale: 'fa_IR',
+    ogImage: '/og-image.svg',
+  },
+} as const;
+
+/** سال جاری برای درج در فوتر (کپی‌رایت) */
+export const currentYear = new Date().toLocaleDateString('fa-IR-u-nu-latn', {
+  year: 'numeric',
+});

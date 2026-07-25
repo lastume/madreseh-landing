@@ -1,0 +1,197 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="capabilities" class="capabilities section section--band section--loose" aria-labelledby="cap-title">
+  <div class="container-page">
+    <SectionHeading index="۰۳" eyebrow="امکانات کلیدی" icon="sparkles" id="cap-title" align="center">
+      پنج قابلیتی که <span class="text-gradient-gold">کلاس را به هم وصل می‌کند</span>
+      <Fragment slot="lead">
+        از تکلیف و کلاس آنلاین تا ویدیوی درس، منابع و ارتباط — هر آنچه یک کلاسِ
+        متصل به آن نیاز دارد، یک‌جا و هماهنگ.
+      </Fragment>
+    </SectionHeading>
+
+    <p class="cap-note" data-reveal><Icon name="sparkles" size={14} /> نمای زیر صرفاً معرفی امکانات پلتفرم است؛ این صفحه خودِ اپلیکیشن نیست.</p>
+
+    <div class="bento">
+      <!-- ۱. مدیریت تکالیف (بزرگ) -->
+      <article class="bento-card b-assignments" data-reveal>
+        <div class="bc-head">
+          <span class="bc-ic ic-gold"><Icon name="clipboard-check" size={24} /></span>
+          <div>
+            <h3 class="bc-title">مدیریت تکالیف</h3>
+            <p class="bc-sub">ایجاد، تحویل و بازبینی تکالیف در یک چرخهٔ روشن</p>
+          </div>
+        </div>
+        <div class="bc-visual assignments-visual" aria-hidden="true">
+          <div class="av-row"><span class="av-ic ic-gold"><Icon name="clipboard-check" size={16} /></span><div class="av-bars"><span></span><span></span></div><span class="av-tag tag-new">جدید</span></div>
+          <div class="av-row"><span class="av-ic ic-royal"><Icon name="check" size={16} /></span><div class="av-bars"><span></span><span class="short"></span></div><span class="av-tag tag-done">بازبینی شد</span></div>
+          <div class="av-row"><span class="av-ic ic-sage"><Icon name="send" size={16} /></span><div class="av-bars"><span class="short"></span><span></span></div><span class="av-tag tag-sent">تحویل شد</span></div>
+        </div>
+        <ul class="bc-list">
+          <li><Icon name="check" size={16} class="li-ic" />ساخت تکلیف توسط معلم</li>
+          <li><Icon name="check" size={16} class="li-ic" />ارسال پاسخ توسط دانش‌آموز</li>
+          <li><Icon name="check" size={16} class="li-ic" />بازبینی و بازخورد</li>
+        </ul>
+      </article>
+
+      <!-- ۲. ویدیوی کلاس آفلاین -->
+      <article class="bento-card b-videos" data-reveal>
+        <span class="bc-ic ic-royal"><Icon name="play-circle" size={24} /></span>
+        <h3 class="bc-title">ویدیوی کلاس‌های آفلاین</h3>
+        <p class="bc-sub">کلاس‌های ضبط‌شده، هر زمان و هر جا؛ دسته‌بندی‌شده بر اساس درس.</p>
+        <div class="bc-visual video-visual" aria-hidden="true">
+          <div class="vv-thumb"><span class="vv-play"><Icon name="play-circle" size={22} /></span><span class="vv-time">۳۲:۱۰</span></div>
+          <div class="vv-meta"><span class="vv-title">جبر — جلسهٔ ۷</span><span class="vv-cat">ریاضی</span></div>
+        </div>
+      </article>
+
+      <!-- ۳. سازمان‌دهی فایل -->
+      <article class="bento-card b-files" data-reveal>
+        <span class="bc-ic ic-sage"><Icon name="folders" size={24} /></span>
+        <h3 class="bc-title">سازمان‌دهی منابع</h3>
+        <p class="bc-sub">پوشه‌های موضوعی و مسیریابی آسان میان منابع آموزشی.</p>
+        <div class="bc-visual files-visual" aria-hidden="true">
+          <span class="fv-folder"><Icon name="folder" size={18} />ریاضی</span>
+          <span class="fv-folder"><Icon name="folder" size={18} />علوم</span>
+          <span class="fv-folder"><Icon name="folder" size={18} />ادبیات</span>
+          <span class="fv-folder alt"><Icon name="folder" size={18} />زبان</span>
+        </div>
+      </article>
+
+      <!-- ۴. کلاس آنلاین -->
+      <article class="bento-card b-online" data-reveal>
+        <span class="bc-ic ic-royal"><Icon name="monitor-play" size={24} /></span>
+        <h3 class="bc-title">کلاس‌های آنلاین</h3>
+        <p class="bc-sub">کلاس‌های زندهٔ مجازی؛ پیوستن به جلسات و یادگیری تعاملی.</p>
+        <div class="bc-visual online-visual" aria-hidden="true">
+          <span class="ov-live"><span class="live-dot"></span> زنده</span>
+          <div class="ov-people"><span></span><span></span><span></span><span class="more">+۲۱</span></div>
+        </div>
+      </article>
+
+      <!-- ۵. ارتباط (پهن) -->
+      <article class="bento-card b-comm" data-reveal>
+        <div class="bc-head">
+          <span class="bc-ic ic-gold"><Icon name="messages" size={24} /></span>
+          <div>
+            <h3 class="bc-title">ارتباط مؤثر</h3>
+            <p class="bc-sub">پل ارتباطی روشن میان معلم و دانش‌آموز و میان معلم و والدین.</p>
+          </div>
+        </div>
+        <div class="bc-visual comm-visual" aria-hidden="true">
+          <div class="cv-bubble in">تکلیف این هفته را کجا ببینم؟</div>
+          <div class="cv-bubble out">در بخش «تکالیف» ثبت شده؛ مهلت پنجشنبه است. ✳</div>
+          <div class="cv-bubble in short">ممنون استاد 🙏</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cap-note {
+    display: flex; align-items: center; gap: 0.4rem; width: max-content; max-width: 100%;
+    margin: 0 auto clamp(2rem, 4vw, 3rem); font-size: 0.82rem; font-weight: 600;
+    color: var(--color-ink-500);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--color-ink-200);
+    padding: 0.45rem 0.95rem; border-radius: 999px;
+  }
+  .cap-note :global(svg) { color: var(--color-gold-600); flex-shrink: 0; }
+
+  .bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .bento-card {
+    background: #fff;
+    border: 1px solid var(--color-ink-100);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 1.6rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.85rem;
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft), border-color 0.3s ease;
+  }
+  .bento-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft-lg); border-color: var(--color-ink-200); }
+
+  .bc-ic { width: 3.2rem; height: 3.2rem; border-radius: var(--radius-md); display: grid; place-items: center; flex-shrink: 0; }
+  .bc-head { display: flex; align-items: flex-start; gap: 0.9rem; }
+  .bc-title { font-size: 1.2rem; font-weight: 800; color: var(--color-ink-900); }
+  .bc-sub { font-size: 0.94rem; color: var(--color-ink-600); line-height: 1.75; margin-top: 0.15rem; }
+
+  .bc-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; }
+  .bc-list li { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.92rem; color: var(--color-ink-700); }
+  .li-ic { color: var(--color-sage-600); flex-shrink: 0; }
+
+  .ic-gold { background: var(--color-gold-100); color: var(--color-gold-700); }
+  .ic-royal { background: var(--color-royal-100); color: var(--color-royal-700); }
+  .ic-sage { background: var(--color-sage-100); color: var(--color-sage-600); }
+
+  .bc-visual { border-radius: var(--radius-md); background: var(--color-ink-50); border: 1px solid var(--color-ink-100); padding: 0.9rem; }
+
+  /* تصویرک تکالیف */
+  .assignments-visual { display: flex; flex-direction: column; gap: 0.55rem; }
+  .av-row { display: flex; align-items: center; gap: 0.6rem; background: #fff; border-radius: 0.75rem; padding: 0.55rem 0.65rem; box-shadow: var(--shadow-soft-sm); }
+  .av-ic { width: 1.9rem; height: 1.9rem; border-radius: 0.55rem; display: grid; place-items: center; flex-shrink: 0; }
+  .av-bars { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+  .av-bars span { height: 0.5rem; border-radius: 999px; background: var(--color-ink-200); }
+  .av-bars span.short { width: 55%; }
+  .av-tag { font-size: 0.66rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+  .tag-new { background: var(--color-gold-100); color: var(--color-gold-700); }
+  .tag-done { background: var(--color-royal-100); color: var(--color-royal-700); }
+  .tag-sent { background: var(--color-sage-100); color: var(--color-sage-600); }
+
+  /* تصویرک ویدیو */
+  .video-visual { margin-top: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+  .vv-thumb { position: relative; height: 6.5rem; border-radius: 0.85rem; background: linear-gradient(135deg, #1e3a8a, #0f172a); display: grid; place-items: center; overflow: hidden; }
+  .vv-thumb::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(242,193,78,0.35), transparent 60%); }
+  .vv-play { position: relative; z-index: 1; width: 3rem; height: 3rem; border-radius: 999px; background: rgba(255,255,255,0.95); color: var(--color-royal-800); display: grid; place-items: center; box-shadow: var(--shadow-soft); }
+  .vv-time { position: absolute; bottom: 0.5rem; inset-inline-start: 0.5rem; z-index: 1; font-size: 0.62rem; font-weight: 700; color: #fff; background: rgba(0,0,0,0.5); padding: 0.1rem 0.4rem; border-radius: 0.4rem; }
+  .vv-meta { display: flex; align-items: center; justify-content: space-between; }
+  .vv-title { font-weight: 700; font-size: 0.88rem; color: var(--color-ink-800); }
+  .vv-cat { font-size: 0.68rem; font-weight: 700; color: var(--color-royal-700); background: var(--color-royal-50); padding: 0.15rem 0.55rem; border-radius: 999px; }
+
+  /* تصویرک فایل‌ها */
+  .files-visual { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .fv-folder { display: flex; align-items: center; gap: 0.4rem; background: #fff; border-radius: 0.7rem; padding: 0.6rem 0.65rem; font-size: 0.82rem; font-weight: 700; color: var(--color-ink-700); box-shadow: var(--shadow-soft-sm); }
+  .fv-folder :global(svg) { color: var(--color-sage-500); }
+  .fv-folder.alt :global(svg) { color: var(--color-gold-500); }
+
+  /* تصویرک کلاس آنلاین */
+  .online-visual { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+  .ov-live { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 800; color: #ef4444; background: #fef2f2; padding: 0.35rem 0.7rem; border-radius: 999px; }
+  .ov-people { display: flex; align-items: center; }
+  .ov-people span { width: 1.7rem; height: 1.7rem; border-radius: 999px; margin-inline-start: -0.5rem; border: 2px solid #fff; background: linear-gradient(150deg, #93c5fd, #1e3a8a); }
+  .ov-people span:nth-child(2) { background: linear-gradient(150deg, #f2c14e, #a16207); }
+  .ov-people span:nth-child(3) { background: linear-gradient(150deg, #5eead4, #0d9488); }
+  .ov-people .more { display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; color: var(--color-ink-700); background: var(--color-ink-200); }
+
+  .live-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #ef4444; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); } 70% { box-shadow: 0 0 0 5px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+
+  /* تصویرک ارتباط */
+  .comm-visual { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cv-bubble { max-width: 82%; font-size: 0.85rem; padding: 0.6rem 0.85rem; border-radius: 1rem; line-height: 1.6; }
+  .cv-bubble.in { align-self: flex-start; background: #fff; color: var(--color-ink-700); border-bottom-right-radius: 0.3rem; box-shadow: var(--shadow-soft-sm); }
+  .cv-bubble.out { align-self: flex-end; background: linear-gradient(150deg, #1e3a8a, #0f172a); color: #fff; border-bottom-left-radius: 0.3rem; }
+  .cv-bubble.short { max-width: 55%; }
+
+  /* چیدمان بنتو */
+  @media (min-width: 700px) {
+    .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; }
+    .b-assignments { grid-column: span 2; }
+    .b-comm { grid-column: span 2; }
+    .b-comm .comm-visual { max-width: 30rem; }
+  }
+  @media (min-width: 1024px) {
+    .bento { grid-template-columns: repeat(6, 1fr); align-items: stretch; }
+    .b-assignments { grid-column: span 3; }
+    .b-videos { grid-column: span 3; }
+    .b-files { grid-column: span 2; }
+    .b-online { grid-column: span 2; }
+    .b-comm { grid-column: span 2; }
+  }
+</style>

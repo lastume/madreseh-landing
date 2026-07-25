@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const pillars = [
+  {
+    icon: 'graduation-cap',
+    title: 'اختصاصی برای مدرسه سلام',
+    text: 'این پلتفرم یک ابزار عمومی نیست؛ دقیقاً بر اساس نیازها، ساختار و فرهنگ آموزشی مدرسه سلام طراحی و ساخته شده است.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'امن و قابل‌اعتماد',
+    text: 'حریم خصوصی خانواده‌ها و امنیت اطلاعات آموزشی در اولویت است تا با آسودگی خاطر از پلتفرم استفاده کنید.',
+  },
+  {
+    icon: 'bolt',
+    title: 'ساده و روان',
+    text: 'رابط کاربری روشن و فارسی، به‌گونه‌ای طراحی شده که دانش‌آموز، معلم و والدین بدون پیچیدگی مسیر خود را پیدا کنند.',
+  },
+  {
+    icon: 'layers',
+    title: 'یکپارچه و منظم',
+    text: 'تکالیف، کلاس‌ها، منابع و ارتباط‌ها در یک بستر واحد گرد هم می‌آیند تا تجربهٔ آموزشی پراکنده نباشد.',
+  },
+];
+---
+<section id="platform" class="platform section section--after-hero" aria-labelledby="platform-title">
+  <div class="container-page">
+    <SectionHeading index="۰۱" eyebrow="چرا سلام‌مدرسه" icon="shield-check" id="platform-title" align="center">
+      بستری که فقط برای <span class="text-gradient-gold">مدرسه سلام</span> ساخته شد
+      <Fragment slot="lead">
+        سلام‌مدرسه یک ابزار عمومی نیست؛ از پایه بر اساس نیازها، ساختار و فرهنگ
+        آموزشی مدرسه سلام طراحی شده تا همهٔ تجربهٔ آموزشی در یک فضای امن، منظم و
+        در دسترس گرد هم بیاید.
+      </Fragment>
+    </SectionHeading>
+
+    <ul class="pillars">
+      {pillars.map((p, i) => (
+        <li class="pillar card-soft" data-reveal style={`--i:${i}`}>
+          <span class="pillar-ic"><Icon name={p.icon} size={24} /></span>
+          <h3 class="pillar-title">{p.title}</h3>
+          <p class="pillar-text">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .pillar { padding: 1.6rem 1.5rem; transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft); }
+  .pillar:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft-lg); }
+  .pillar-ic {
+    display: inline-grid; place-items: center;
+    width: 3.2rem; height: 3.2rem; border-radius: var(--radius-md);
+    background: linear-gradient(150deg, var(--color-royal-50), var(--color-gold-50));
+    color: var(--color-royal-800);
+    box-shadow: inset 0 0 0 1px var(--color-ink-100);
+    margin-block-end: 1rem;
+  }
+  .pillar-title { font-size: 1.12rem; font-weight: 800; color: var(--color-ink-900); margin-block-end: 0.5rem; }
+  .pillar-text { font-size: 0.96rem; color: var(--color-ink-600); line-height: 1.8; }
+
+  @media (min-width: 640px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
+</style>

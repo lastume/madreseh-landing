@@ -1,0 +1,232 @@
+---
+import { site } from '../config/site';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+
+const navLinks = [
+  { href: '#platform', label: 'دربارهٔ پلتفرم' },
+  { href: '#audiences', label: 'برای چه کسانی' },
+  { href: '#capabilities', label: 'امکانات' },
+  { href: '#benefits', label: 'مزایا' },
+  { href: '#contact', label: 'ارتباط' },
+];
+---
+<header id="site-header" class="site-header" data-header>
+  <div class="container-page">
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <!-- برند -->
+      <a href="#hero" class="brand" aria-label={`${site.brand.name} — خانه`}>
+        <BrandMark size={42} />
+        <span class="brand-text">
+          <span class="brand-name">{site.brand.name}</span>
+          <span class="brand-sub">پلتفرم آموزشی مدرسه سلام</span>
+        </span>
+      </a>
+
+      <!-- منوی دسکتاپ -->
+      <ul class="nav-links">
+        {navLinks.map((l) => (
+          <li><a href={l.href} class="nav-link">{l.label}</a></li>
+        ))}
+      </ul>
+
+      <!-- کنش‌ها -->
+      <div class="nav-actions">
+        <a href={site.links.platform} class="btn btn-primary nav-cta">
+          <Icon name="log-in" size={19} />
+          <span>ورود به پلتفرم</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="باز کردن منو"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-drawer-open
+        >
+          <Icon name="menu" size={26} />
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- کشوی موبایل (RTL) -->
+<div class="drawer-overlay" data-drawer-overlay hidden></div>
+<aside
+  id="mobile-drawer"
+  class="mobile-drawer"
+  aria-label="ناوبری موبایل"
+  aria-hidden="true"
+  data-drawer
+>
+  <div class="drawer-head">
+    <a href="#hero" class="brand" data-drawer-link>
+      <BrandMark size={38} />
+      <span class="brand-name">{site.brand.name}</span>
+    </a>
+    <button type="button" class="drawer-close" aria-label="بستن منو" data-drawer-close>
+      <Icon name="close" size={24} />
+    </button>
+  </div>
+  <ul class="drawer-links">
+    {navLinks.map((l) => (
+      <li>
+        <a href={l.href} class="drawer-link" data-drawer-link>
+          <Icon name="chevron-down" size={18} class="drawer-chev" />
+          <span>{l.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="drawer-actions">
+    <a href={site.links.platform} class="btn btn-primary" data-drawer-link>
+      <Icon name="log-in" size={19} /><span>ورود به پلتفرم</span>
+    </a>
+    <a href={site.links.appDownload} class="btn btn-ghost" data-drawer-link>
+      <Icon name="download" size={19} /><span>دانلود اپلیکیشن</span>
+    </a>
+  </div>
+</aside>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 90;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+  }
+  .site-header[data-scrolled] {
+    background: rgba(247, 248, 251, 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px -18px rgba(15, 23, 42, 0.4);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+  .brand-name { font-weight: 900; font-size: 1.15rem; color: var(--color-ink-900); }
+  .brand-sub { font-size: 0.72rem; color: var(--color-ink-500); font-weight: 500; }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+  }
+  .nav-link {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--color-ink-600);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .nav-link:hover { color: var(--color-ink-900); background: rgba(15, 23, 42, 0.05); }
+  .nav-link[data-active] { color: var(--color-gold-800); background: var(--color-gold-50); }
+
+  .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  .nav-cta { display: none; padding-block: 0.7rem; min-height: 2.9rem; }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--color-ink-200);
+    color: var(--color-ink-800);
+    box-shadow: var(--shadow-soft-sm);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .nav-toggle:hover { background: var(--color-ink-50); }
+  .nav-toggle:active { transform: scale(0.94); }
+
+  /* کشوی موبایل */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(2, 6, 23, 0.5);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-overlay[data-open] { opacity: 1; }
+
+  .mobile-drawer {
+    position: fixed;
+    inset-block: 0;
+    left: 0; /* لنگر فیزیکی سمت چپ — هم‌راستا با دکمهٔ منو در RTL */
+    z-index: 96;
+    width: min(21rem, 86vw);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-soft-xl);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-102%); /* پنهان در سمت چپ */
+    transition: transform 0.4s var(--ease-out-soft);
+    overflow-y: auto;
+  }
+  .mobile-drawer[data-open] { transform: translateX(0); }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--color-ink-200);
+  }
+  .drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--color-ink-200);
+    color: var(--color-ink-700);
+  }
+  .drawer-links { list-style: none; margin-block: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 0.85rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-ink-700);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .drawer-link:hover { background: #fff; color: var(--color-ink-900); }
+  .drawer-chev { color: var(--color-gold-600); transform: rotate(90deg); }
+  .drawer-actions { margin-top: auto; display: grid; gap: 0.6rem; padding-top: 1rem; }
+  .drawer-actions .btn { width: 100%; }
+
+  @media (min-width: 1024px) {
+    .nav-links { display: flex; }
+    .nav-cta { display: inline-flex; }
+    .nav-toggle { display: none; }
+  }
+</style>

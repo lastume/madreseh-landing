@@ -1,0 +1,143 @@
+---
+import { site, currentYear } from '../config/site';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+
+const navCols = [
+  {
+    title: 'پلتفرم',
+    links: [
+      { href: '#platform', label: 'دربارهٔ پلتفرم' },
+      { href: '#capabilities', label: 'امکانات' },
+      { href: '#benefits', label: 'مزایا' },
+      { href: '#preview', label: 'نگاهی به پلتفرم' },
+    ],
+  },
+  {
+    title: 'دسترسی',
+    links: [
+      { href: site.links.platform, label: 'ورود به پلتفرم' },
+      { href: site.links.appDownload, label: 'دانلود اپلیکیشن' },
+      { href: '#audiences', label: 'راهنمای نقش‌ها' },
+    ],
+  },
+];
+
+const socials = [
+  { href: site.social.instagram, label: 'اینستاگرام', icon: 'instagram' },
+  { href: site.social.telegram, label: 'تلگرام', icon: 'send' },
+  { href: site.social.eitaa, label: 'ایتا', icon: 'messages' },
+];
+---
+<footer class="site-footer" role="contentinfo">
+  <div class="container-page">
+    <div class="footer-top">
+      <!-- برند + معرفی -->
+      <div class="footer-brand">
+        <a href="#hero" class="brand" aria-label={`${site.brand.name} — خانه`}>
+          <BrandMark size={46} />
+          <span class="brand-text">
+            <span class="brand-name">{site.brand.name}</span>
+            <span class="brand-sub">پلتفرم آموزشی اختصاصی مدرسه سلام</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          تجربه‌ای یکپارچه و منظم برای یادگیری؛ ساخته‌شده برای دانش‌آموزان،
+          معلمان و والدین مدرسه سلام.
+        </p>
+        <div class="footer-social">
+          {socials.map((s) => (
+            <a href={s.href} class="soc" aria-label={s.label} rel="nofollow noopener" target="_blank">
+              <Icon name={s.icon} size={19} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- ستون‌های ناوبری -->
+      {navCols.map((col) => (
+        <nav class="footer-col" aria-label={col.title}>
+          <h3 class="footer-col-title">{col.title}</h3>
+          <ul>
+            {col.links.map((l) => (
+              <li><a href={l.href} class="footer-link">{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <!-- تماس -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">ارتباط با مدرسه</h3>
+        <ul class="footer-contact">
+          <li><a href={site.contact.phoneHref} class="footer-link"><Icon name="phone" size={17} class="fc-ic" /><span>{site.contact.phone}</span></a></li>
+          <li><a href={`mailto:${site.contact.email}`} class="footer-link"><Icon name="mail" size={17} class="fc-ic" /><span>{site.contact.email}</span></a></li>
+          <li><span class="footer-link static"><Icon name="map-pin" size={17} class="fc-ic" /><span>{site.contact.address}</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">
+        © {currentYear} {site.brand.schoolName}. تمامی حقوق محفوظ است.
+      </p>
+      <p class="footer-note">با ❤ برای آموزش، ساخته‌شده اختصاصی برای مدرسه سلام</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    color: rgba(255,255,255,0.72);
+    padding-block: clamp(2.75rem, 6vw, 4.5rem) 1.75rem;
+    margin-block-start: clamp(2rem, 5vw, 3rem);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block-end: 2.25rem;
+    border-block-end: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .brand { display: inline-flex; align-items: center; gap: 0.7rem; margin-block-end: 1rem; }
+  .footer-brand .brand-text { display: flex; flex-direction: column; }
+  .footer-brand .brand-name { font-weight: 900; font-size: 1.2rem; color: #fff; }
+  .footer-brand .brand-sub { font-size: 0.74rem; color: rgba(255,255,255,0.55); }
+  .footer-desc { font-size: 0.94rem; line-height: 1.85; max-width: 24rem; margin-block-end: 1.25rem; color: rgba(255,255,255,0.62); }
+
+  .footer-social { display: flex; gap: 0.6rem; }
+  .soc {
+    width: 2.7rem; height: 2.7rem; border-radius: 999px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8);
+    transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+  .soc:hover { background: var(--color-gold-600); color: #fff; transform: translateY(-2px); border-color: transparent; }
+
+  .footer-col-title { font-size: 0.95rem; font-weight: 800; color: #fff; margin-block-end: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; color: rgba(255,255,255,0.66); transition: color 0.2s ease; }
+  .footer-link:hover { color: var(--color-gold-400); }
+  .footer-link.static { cursor: default; }
+  .footer-link.static:hover { color: rgba(255,255,255,0.66); }
+  .fc-ic { color: var(--color-gold-500); flex-shrink: 0; }
+  .footer-contact li { line-height: 1.5; }
+
+  .footer-bottom {
+    display: flex; flex-direction: column; gap: 0.6rem;
+    align-items: center; text-align: center;
+    padding-block-start: 1.6rem;
+  }
+  .copyright { font-size: 0.86rem; color: rgba(255,255,255,0.6); }
+  .footer-note { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+  @media (min-width: 640px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .footer-top { grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 2rem; }
+    .footer-bottom { flex-direction: row; justify-content: space-between; text-align: start; }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+/**
+ * سیستم عنوان‌بندی بخش‌ها (Section heading system).
+ * سلسله‌مراتب: نشانگر شماره + خط طلایی + برچسب دسته  →  عنوانِ پیام‌محور  →  توضیح پشتیبان.
+ * چینش متناوب (center/start) تا بلوک‌های عنوان یکنواخت به‌نظر نرسند.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  index?: string;
+  eyebrow: string;
+  icon?: string;
+  id?: string;
+  align?: 'center' | 'start';
+}
+const { index, eyebrow, icon, id, align = 'center' } = Astro.props;
+const hasLead = Astro.slots.has('lead');
+---
+<div class:list={['sh', `sh--${align}`]} data-reveal>
+  <div class="sh-kicker">
+    {index && <span class="sh-index">{index}</span>}
+    <span class="sh-rule" aria-hidden="true"></span>
+    <span class="sh-eyebrow">
+      {icon && <Icon name={icon} size={16} />}
+      <span>{eyebrow}</span>
+    </span>
+  </div>
+
+  <h2 id={id} class="sh-title"><slot /></h2>
+
+  {hasLead && <p class="sh-lead"><slot name="lead" /></p>}
+</div>
+
+<style>
+  .sh {
+    margin-block-end: clamp(2.5rem, 5vw, 4.25rem);
+  }
+  .sh--center {
+    text-align: center;
+  }
+
+  /* ── ردیف نشانگر ── */
+  .sh-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: 1.15rem;
+  }
+  .sh--center .sh-kicker {
+    justify-content: center;
+  }
+  .sh-index {
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-700);
+    font-feature-settings: 'ss01' on;
+  }
+  .sh-rule {
+    inline-size: 2.4rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-gold-500), rgba(242, 193, 78, 0));
+  }
+  /* در حالت وسط‌چین، خط طلایی از هر دو سو محو شود */
+  .sh--center .sh-rule {
+    background: linear-gradient(90deg, rgba(242, 193, 78, 0), var(--color-gold-500), rgba(242, 193, 78, 0));
+    inline-size: 3rem;
+  }
+  .sh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--color-ink-500);
+  }
+  .sh-eyebrow :global(svg) {
+    color: var(--color-gold-600);
+  }
+
+  /* ── عنوان ── */
+  .sh-title {
+    font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--color-ink-950);
+    max-inline-size: 20ch;
+    text-wrap: balance;
+  }
+  .sh--center .sh-title {
+    margin-inline: auto;
+  }
+
+  /* ── توضیح پشتیبان ── */
+  .sh-lead {
+    margin-block-start: 1.1rem;
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    line-height: 1.85;
+    color: var(--color-ink-600);
+    max-inline-size: 44rem;
+  }
+  .sh--center .sh-lead {
+    margin-inline: auto;
+  }
+</style>

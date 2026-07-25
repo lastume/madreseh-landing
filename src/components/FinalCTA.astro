@@ -1,0 +1,87 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+---
+<section id="contact" class="finalcta section" aria-labelledby="cta-title">
+  <div class="container-page">
+    <div class="cta-box" data-reveal>
+      <div class="cta-aurora" aria-hidden="true"></div>
+      <div class="cta-grid dotted-grid" aria-hidden="true"></div>
+
+      <div class="cta-content">
+        <span class="cta-eyebrow"><Icon name="sparkles" size={16} /> آمادهٔ شروع هستید؟</span>
+        <h2 id="cta-title" class="cta-title">
+          به <span class="cta-hl">کلاسِ متصل</span> مدرسه سلام بپیوندید
+        </h2>
+        <p class="cta-lead">
+          همین حالا وارد پلتفرم شوید، اپلیکیشن را نصب کنید یا برای راهنمایی
+          بیشتر با مدرسه در ارتباط باشید.
+        </p>
+
+        <div class="cta-actions">
+          <a href={site.links.platform} class="btn btn-primary btn-lg">
+            <Icon name="log-in" size={20} /><span>ورود به پلتفرم</span>
+          </a>
+          <a href={site.links.appDownload} class="btn btn-lg btn-light">
+            <Icon name="download" size={20} /><span>دانلود اپلیکیشن</span>
+          </a>
+          <a href={site.contact.phoneHref} class="btn btn-lg btn-outline">
+            <Icon name="phone" size={19} /><span>تماس با مدرسه</span>
+          </a>
+        </div>
+
+        <p class="cta-fine">
+          <Icon name="shield-check" size={16} />
+          دسترسی ویژهٔ دانش‌آموزان، معلمان و والدین مدرسه سلام
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    background: linear-gradient(150deg, #14224b 0%, #0f172a 60%, #020617 100%);
+    color: #fff;
+    box-shadow: var(--shadow-soft-xl);
+    text-align: center;
+    isolation: isolate;
+  }
+  .cta-aurora {
+    position: absolute; inset-block-start: -40%; inset-inline: -10%;
+    height: 120%;
+    background:
+      radial-gradient(closest-side, rgba(242,193,78,0.5), transparent 70%) 20% 30% / 55% 70% no-repeat,
+      radial-gradient(closest-side, rgba(59,130,246,0.42), transparent 70%) 80% 60% / 55% 70% no-repeat;
+    filter: blur(12px);
+    z-index: -1;
+  }
+  .cta-grid { position: absolute; inset: 0; opacity: 0.12; z-index: -1;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000, transparent 75%); }
+
+  .cta-content { max-width: 44rem; margin-inline: auto; }
+  .cta-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; font-weight: 700; color: var(--color-gold-300);
+    background: rgba(242,193,78,0.12); border: 1px solid rgba(242,193,78,0.25);
+    padding: 0.4rem 0.95rem; border-radius: 999px; margin-block-end: 1.2rem;
+  }
+  .cta-title { font-size: clamp(1.7rem, 4.5vw, 3rem); font-weight: 900; line-height: 1.25; margin-block-end: 1rem; }
+  .cta-hl { color: var(--color-gold-400); }
+  .cta-lead { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.78); line-height: 1.85; max-width: 34rem; margin-inline: auto; }
+
+  .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-block: 2rem 1.5rem; }
+  .btn-lg { min-height: 3.5rem; padding-inline: 2rem; font-size: 1.05rem; }
+  .btn-light { background: #fff; color: var(--color-ink-900); box-shadow: var(--shadow-soft); }
+  .btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft-lg); }
+  .btn-outline { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+  .cta-fine { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.65); }
+  .cta-fine :global(svg) { color: var(--color-sage-500); }
+</style>

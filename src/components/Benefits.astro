@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const benefits = [
+  { icon: 'layers', title: 'تجربهٔ یادگیری یکپارچه', text: 'همهٔ فعالیت‌های آموزشی در یک بستر واحد، بدون سرگردانی میان ابزارهای پراکنده.' },
+  { icon: 'messages', title: 'ارتباط بهتر و شفاف‌تر', text: 'گفت‌وگوی روان میان معلم، دانش‌آموز و والدین برای همراهی بهتر در مسیر آموزش.' },
+  { icon: 'folders', title: 'محتوای آموزشی منظم', text: 'منابع دسته‌بندی‌شده و ساختارمند تا هر چیزی سر جای خودش و در دسترس باشد.' },
+  { icon: 'compass', title: 'دسترسی از هر مکان', text: 'کلاس، تکلیف و منابع را از خانه، مدرسه یا هر جای دیگر دنبال کنید.' },
+  { icon: 'sparkles', title: 'مشارکت بیشتر دانش‌آموز', text: 'تجربه‌ای روشن و انگیزه‌بخش که درگیری و مشارکت دانش‌آموزان را بالا می‌برد.' },
+  { icon: 'graduation-cap', title: 'دسترسی آسان به منابع مدرسه', text: 'همهٔ محتوای آموزشی مدرسه سلام تنها با چند لمس در اختیار شماست.' },
+];
+---
+<section id="benefits" class="benefits section" aria-labelledby="ben-title">
+  <div class="container-page">
+    <SectionHeading index="۰۴" eyebrow="چه چیزی عوض می‌شود" icon="star" id="ben-title" align="start">
+      وقتی همه‌چیز یک‌جا باشد، <span class="text-gradient-gold">یادگیری روان‌تر می‌شود</span>
+      <Fragment slot="lead">
+        هم‌راستا شدن دانش‌آموز، معلم و والدین در یک مسیر مشترک، آموزش را
+        شفاف‌تر، منظم‌تر و مؤثرتر می‌کند.
+      </Fragment>
+    </SectionHeading>
+
+    <ul class="benefit-grid">
+      {benefits.map((b) => (
+        <li class="benefit" data-reveal>
+          <span class="benefit-ic"><Icon name={b.icon} size={22} /></span>
+          <div class="benefit-body">
+            <h3 class="benefit-title">{b.title}</h3>
+            <p class="benefit-text">{b.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- نوار آمار برای اعتماد -->
+    <div class="stat-band glass" data-reveal>
+      <div class="stat"><span class="stat-num">۵</span><span class="stat-label">قابلیت اصلی یکپارچه</span></div>
+      <span class="stat-div" aria-hidden="true"></span>
+      <div class="stat"><span class="stat-num">۳</span><span class="stat-label">گروه کاربری هم‌راستا</span></div>
+      <span class="stat-div" aria-hidden="true"></span>
+      <div class="stat"><span class="stat-num">۲۴/۷</span><span class="stat-label">دسترسی در هر زمان</span></div>
+      <span class="stat-div" aria-hidden="true"></span>
+      <div class="stat"><span class="stat-num">۱</span><span class="stat-label">بستر اختصاصی مدرسه سلام</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefit-grid { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+  .benefit {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: #fff; border: 1px solid var(--color-ink-100);
+    border-radius: var(--radius-md); padding: 1.35rem 1.3rem;
+    box-shadow: var(--shadow-soft-sm);
+    transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft);
+  }
+  .benefit:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+  .benefit-ic {
+    width: 3rem; height: 3rem; flex-shrink: 0;
+    border-radius: var(--radius-sm); display: grid; place-items: center;
+    background: linear-gradient(150deg, var(--color-gold-50), var(--color-royal-50));
+    color: var(--color-gold-700);
+    box-shadow: inset 0 0 0 1px var(--color-ink-100);
+  }
+  .benefit-title { font-size: 1.05rem; font-weight: 800; color: var(--color-ink-900); margin-block-end: 0.35rem; }
+  .benefit-text { font-size: 0.92rem; color: var(--color-ink-600); line-height: 1.75; }
+
+  .stat-band {
+    margin-block-start: clamp(2rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem 0.5rem;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .stat { text-align: center; }
+  .stat-num { display: block; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; line-height: 1; color: var(--color-ink-900); }
+  .stat-num { background: linear-gradient(120deg, var(--color-gold-600), var(--color-royal-800)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-label { display: block; margin-block-start: 0.4rem; font-size: 0.82rem; font-weight: 600; color: var(--color-ink-600); }
+  .stat-div { display: none; }
+
+  @media (min-width: 640px) { .benefit-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) {
+    .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+    .stat-band { grid-template-columns: auto 1px auto 1px auto 1px auto; justify-content: space-between; }
+    .stat-div { display: block; width: 1px; height: 2.6rem; background: var(--color-ink-200); }
+  }
+</style>
