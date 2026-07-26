@@ -1,58 +1,58 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* ══════════════════════════════════════════════════════════════════════════
-   سلام‌مدرسه — سیستم طراحی (Design System)
+   سلام یاسین — سیستم طراحی (Design System)
    مفهوم مرکزی: «کلاسِ متصل» — محیطی گرم، روشن و منظم
    سبک: Soft UI Evolution · سرمه‌ای اعتماد + طلایی گرم روی کاغذ روشن
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* ---------- فونت خودمیزبان وزیرمتن (Self-hosted Vazirmatn) ---------- */
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-Medium.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-Medium.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-SemiBold.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-SemiBold.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-Bold.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-Bold.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-ExtraBold.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-ExtraBold.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'Vazirmatn';
+  font-family: "Vazirmatn";
   font-style: normal;
   font-weight: 900;
   font-display: swap;
-  src: url('/fonts/vazirmatn/Vazirmatn-Black.woff2') format('woff2');
+  src: url("/fonts/vazirmatn/Vazirmatn-Black.woff2") format("woff2");
 }
 
 /* ---------- توکن‌های طراحی (Tailwind v4 @theme) ---------- */
 @theme {
-  --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 
   /* رنگ‌های برند — سرمه‌ای اعتماد */
   --color-ink-950: #020617;
@@ -97,10 +97,16 @@
   --color-paper: #f7f8fb;
 
   /* سایه‌های نرم — Soft UI Evolution */
-  --shadow-soft-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-soft: 0 4px 14px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-soft-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 8px 18px -10px rgba(15, 23, 42, 0.08);
-  --shadow-soft-xl: 0 40px 80px -24px rgba(15, 23, 42, 0.22), 0 12px 28px -14px rgba(15, 23, 42, 0.10);
+  --shadow-soft-sm:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-soft:
+    0 4px 14px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-soft-lg:
+    0 18px 40px -12px rgba(15, 23, 42, 0.14),
+    0 8px 18px -10px rgba(15, 23, 42, 0.08);
+  --shadow-soft-xl:
+    0 40px 80px -24px rgba(15, 23, 42, 0.22),
+    0 12px 28px -14px rgba(15, 23, 42, 0.1);
   --shadow-gold: 0 12px 30px -8px rgba(161, 98, 7, 0.42);
 
   /* شعاع گوشه‌ها */
@@ -126,10 +132,14 @@
 
     /* ── ریتم عمودی صفحه (Vertical rhythm) ────────────────────────────
        سه سطح فاصله برای ایجاد تناوب میان بخش‌های شلوغ و آرام.            */
-    --sec-y: clamp(4rem, 8vw, 7rem);        /* استاندارد */
+    --sec-y: clamp(4rem, 8vw, 7rem); /* استاندارد */
     --sec-y-loose: clamp(5.5rem, 11vw, 9.5rem); /* بخش‌های آرام/شاخص */
-    --sec-y-tight: clamp(3rem, 6vw, 4.75rem);   /* بخش‌های فشرده */
-    --sec-gap-hero: clamp(4.5rem, 9vw, 8.5rem);  /* فاصلهٔ نفس‌گیر بعد از قهرمان */
+    --sec-y-tight: clamp(3rem, 6vw, 4.75rem); /* بخش‌های فشرده */
+    --sec-gap-hero: clamp(
+      4.5rem,
+      9vw,
+      8.5rem
+    ); /* فاصلهٔ نفس‌گیر بعد از قهرمان */
   }
 
   html {
@@ -150,10 +160,14 @@
 
   /* اعداد فارسی در تمام رابط */
   body {
-    font-feature-settings: 'ss01' on;
+    font-feature-settings: "ss01" on;
   }
 
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
     line-height: 1.25;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -177,14 +191,21 @@
   }
 
   /* اسکرول‌بار ظریف */
-  ::-webkit-scrollbar { width: 12px; height: 12px; }
-  ::-webkit-scrollbar-track { background: var(--color-ink-100); }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-100);
+  }
   ::-webkit-scrollbar-thumb {
     background: var(--color-ink-300);
     border-radius: 99px;
     border: 3px solid var(--color-ink-100);
   }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-400);
+  }
 }
 
 /* ---------- ابزارها و اجزای مشترک (Utilities) ---------- */
@@ -202,29 +223,50 @@
     position: relative;
     padding-block: var(--sec-y);
   }
-  .section--loose { padding-block: var(--sec-y-loose); }
-  .section--tight { padding-block: var(--sec-y-tight); }
+  .section--loose {
+    padding-block: var(--sec-y-loose);
+  }
+  .section--tight {
+    padding-block: var(--sec-y-tight);
+  }
   /* فاصلهٔ بیشتر برای گذار عامدانه از قهرمان به بخش بعد */
-  .section--after-hero { padding-block-start: var(--sec-gap-hero); }
+  .section--after-hero {
+    padding-block-start: var(--sec-gap-hero);
+  }
 
   /* سطح روشن برجسته — کارت‌های سفید روی آن «شناور» دیده می‌شوند */
-  .section--surface { background: var(--color-ink-100); }
+  .section--surface {
+    background: var(--color-ink-100);
+  }
   /* باند رنگی ملایم برای بخش شاخص (امکانات) */
   .section--band {
     background:
-      radial-gradient(115% 80% at 82% -10%, rgba(242, 193, 78, 0.12), transparent 55%),
-      radial-gradient(115% 85% at 8% 110%, rgba(59, 130, 246, 0.10), transparent 55%),
+      radial-gradient(
+        115% 80% at 82% -10%,
+        rgba(242, 193, 78, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        115% 85% at 8% 110%,
+        rgba(59, 130, 246, 0.1),
+        transparent 55%
+      ),
       #eff3f9;
   }
   /* درز نازک بالای سطوح متمایز برای مرزبندی روشن */
   .section--surface::before,
   .section--band::before {
-    content: '';
+    content: "";
     position: absolute;
     inset-inline: 0;
     inset-block-start: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.08), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(15, 23, 42, 0.08),
+      transparent
+    );
   }
 
   /* عنوان‌های سیّال */
@@ -257,16 +299,25 @@
     padding: 0.95rem 1.7rem;
     min-height: 3.25rem;
     cursor: pointer;
-    transition: transform 0.25s var(--ease-out-soft),
-      box-shadow 0.25s var(--ease-out-soft), background-color 0.2s ease,
-      color 0.2s ease, border-color 0.2s ease;
+    transition:
+      transform 0.25s var(--ease-out-soft),
+      box-shadow 0.25s var(--ease-out-soft),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
     white-space: nowrap;
     text-align: center;
   }
-  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
 
   .btn-primary {
-    background: linear-gradient(180deg, var(--color-gold-500), var(--color-gold-700));
+    background: linear-gradient(
+      180deg,
+      var(--color-gold-500),
+      var(--color-gold-700)
+    );
     color: #fff;
     box-shadow: var(--shadow-gold);
   }
@@ -330,7 +381,12 @@
 
   /* گرادیان متنی */
   .text-gradient-gold {
-    background: linear-gradient(120deg, var(--color-gold-600), var(--color-gold-800) 60%, var(--color-royal-800));
+    background: linear-gradient(
+      120deg,
+      var(--color-gold-600),
+      var(--color-gold-800) 60%,
+      var(--color-royal-800)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -338,7 +394,10 @@
 
   /* جداکنندهٔ نقطه‌ای */
   .dotted-grid {
-    background-image: radial-gradient(var(--color-ink-200) 1px, transparent 1px);
+    background-image: radial-gradient(
+      var(--color-ink-200) 1px,
+      transparent 1px
+    );
     background-size: 22px 22px;
   }
 }
@@ -353,19 +412,33 @@
   .reveal-in {
     opacity: 1 !important;
     transform: none !important;
-    transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
   }
 }
 
 /* ---------- احترام به کاهش حرکت (prefers-reduced-motion) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
-  *, *::before, *::after {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .float-anim, .orbit-anim, [data-parallax] { animation: none !important; transform: none !important; }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .float-anim,
+  .orbit-anim,
+  [data-parallax] {
+    animation: none !important;
+    transform: none !important;
+  }
 }

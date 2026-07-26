@@ -1,0 +1,663 @@
+---
+/**
+ * صفحهٔ مستقل «ارتباط با ما» (مسیر: /contact).
+ * کاربران از این صفحه می‌توانند اطلاعات تماس، پیام و درخواست خود را برای
+ * شرکت سازندهٔ پلتفرم (مرآت وینا پارسین) ارسال کنند.
+ *
+ * پیکربندی ارسال فرم از متغیرهای محیطی خوانده می‌شود (نمونه در .env.example):
+ *   PUBLIC_CONTACT_FORM_ENDPOINT   نشانی سرویس دریافت فرم
+ *   PUBLIC_CONTACT_FORM_ACCESS_KEY کلید عمومیِ سرویس (بدون آن فرم پیکربندی‌نشده است)
+ *   CONTACT_RECIPIENT_EMAIL        ایمیل مقصد برای نمایش و مسیر جایگزین
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+
+const pageTitle = `ارتباط با ما | ${site.brand.name}`;
+const pageDescription =
+  `ارسال پیام، پرسش، درخواست پشتیبانی یا پیشنهاد همکاری برای ${site.company.name}، سازندهٔ پلتفرم آموزشی ${site.brand.schoolName}. فرم ارتباط، شماره تماس و نشانی ایمیل.`;
+
+/* ── پیکربندی ارسال فرم ─────────────────────────────────────────────────
+   نقطهٔ پایانی و کلید عمومی سرویس در زمان ساخت (build) خوانده می‌شوند.
+   هیچ رمز یا کلید خصوصی‌ای در این مسیر قرار نمی‌گیرد؛ تنها مقادیرِ
+   عمومی‌به‌طراحیِ سرویس فرم (که در خروجی HTML قابل مشاهده‌اند). */
+const formEndpoint =
+  import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || 'https://api.web3forms.com/submit';
+const formAccessKey = import.meta.env.PUBLIC_CONTACT_FORM_ACCESS_KEY || '';
+const isFormConfigured = Boolean(formEndpoint && formAccessKey);
+
+/* ایمیل مقصد: در صورت تنظیم متغیر محیطی از آن، در غیر این صورت از پیکربندی سایت */
+const recipientEmail = import.meta.env.CONTACT_RECIPIENT_EMAIL || site.contact.email;
+
+const emailSubject = `درخواست جدید از فرم ارتباط — سایت ${site.brand.schoolName}`;
+
+/** موضوع‌های عمومی درخواست */
+const requestTypes = [
+  'درخواست مشاوره',
+  'پشتیبانی',
+  'همکاری',
+  'پیشنهاد یا انتقاد',
+  'سایر موارد',
+];
+
+/** راه‌های ارتباطی — فقط مواردی که در پیکربندی سایت موجودند */
+const contactChannels = [
+  {
+    icon: 'phone',
+    label: 'شماره تماس',
+    value: site.contact.phone,
+    href: site.contact.phoneHref,
+    ltr: true,
+  },
+  {
+    icon: 'mail',
+    label: 'ایمیل',
+    value: recipientEmail,
+    href: `mailto:${recipientEmail}`,
+    ltr: true,
+  },
+  {
+    icon: 'map-pin',
+    label: 'نشانی',
+    value: site.contact.address,
+    href: null,
+    ltr: false,
+  },
+].filter((c) => Boolean(c.value));
+---
+<Base title={pageTitle} description={pageDescription}>
+  <Nav />
+  <main id="main">
+    <!-- سرلوحهٔ صفحه — هم‌زبان با سرلوحهٔ قهرمانِ صفحهٔ اصلی، اما فشرده‌تر -->
+    <section class="page-hero" aria-labelledby="contact-title">
+      <div class="page-hero-bg" aria-hidden="true">
+        <div class="page-hero-grid dotted-grid"></div>
+      </div>
+      <div class="container-page page-hero-inner">
+        <span class="hero-ident">
+          <Icon name="messages" size={15} />
+          ارتباط با ما
+        </span>
+        <h1 id="contact-title" class="display-2 page-title">
+          با <span class="text-gradient-gold">{site.company.name}</span> در ارتباط باشید
+        </h1>
+        <p class="lead page-lead">
+          پلتفرم آموزشی دیجیتال {site.brand.schoolName} تجربه‌ای یکپارچه و منظم برای
+          دانش‌آموزان، معلمان و والدین فراهم می‌کند: مدیریت تکالیف، کلاس‌های آنلاین و
+          آفلاین، سازمان‌دهی منابع و ارتباط مؤثر، همه در یک‌جا. این پلتفرم محصولی از
+          {' '}<strong class="page-lead-strong">{site.company.name}</strong> است.
+        </p>
+        <p class="page-lead-note">
+          پرسش، درخواست پشتیبانی، پیشنهاد همکاری یا هر پیام دیگری دارید؟ فرم زیر را
+          پر کنید تا درخواست شما ثبت و بررسی شود.
+        </p>
+      </div>
+    </section>
+
+    <!-- بدنهٔ صفحه: فرم + اطلاعات تماس -->
+    <section class="contact-body section section--tight" aria-labelledby="contact-form-title">
+      <div class="container-page contact-grid">
+        <!-- ستون فرم -->
+        <div class="form-card card-soft" data-reveal>
+          <h2 id="contact-form-title" class="block-title">
+            <Icon name="send" size={20} />
+            ارسال درخواست
+          </h2>
+          <p class="block-sub">
+            فیلدهای نشان‌دار الزامی هستند. هرچه توضیحات شما دقیق‌تر باشد، پاسخ
+            کارشناسان ما هم دقیق‌تر خواهد بود.
+          </p>
+
+          <form
+            class="contact-form"
+            method="POST"
+            action={isFormConfigured ? formEndpoint : undefined}
+            data-contact-form
+            data-form-configured={String(isFormConfigured)}
+          >
+            <!-- مقادیر موردنیاز سرویس فرم (عمومی، بدون رمز) -->
+            {isFormConfigured && <input type="hidden" name="access_key" value={formAccessKey} />}
+            <input type="hidden" name="subject" value={emailSubject} />
+            <input type="hidden" name="from_name" value={`فرم ارتباط سایت ${site.brand.name}`} />
+
+            <!-- تلهٔ ربات (honeypot) — از دید کاربر و صفحه‌خوان پنهان است -->
+            <div class="hp" aria-hidden="true">
+              <label for="botcheck">این فیلد را خالی بگذارید</label>
+              <input
+                id="botcheck"
+                type="text"
+                name="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+                data-form-honeypot
+              />
+            </div>
+
+            <div class="field-row">
+              <!-- نام و نام خانوادگی -->
+              <p class="field">
+                <label class="field-label" for="fullName">
+                  نام و نام خانوادگی <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  required
+                  minlength="3"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="مثلاً: زهرا محمدی"
+                  aria-describedby="fullName-error"
+                  data-validate
+                />
+                <span class="field-error" id="fullName-error" data-error-for="fullName" hidden></span>
+              </p>
+
+              <!-- ایمیل -->
+              <p class="field">
+                <label class="field-label" for="email">
+                  ایمیل <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  maxlength="120"
+                  autocomplete="email"
+                  dir="ltr"
+                  placeholder="name@example.com"
+                  aria-describedby="email-error"
+                  data-validate
+                />
+                <span class="field-error" id="email-error" data-error-for="email" hidden></span>
+              </p>
+
+              <!-- شماره تماس -->
+              <p class="field">
+                <label class="field-label" for="phone">
+                  شماره تماس <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="input"
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  inputmode="tel"
+                  maxlength="24"
+                  autocomplete="tel"
+                  dir="ltr"
+                  placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹"
+                  aria-describedby="phone-hint phone-error"
+                  data-validate
+                />
+                <span class="field-hint" id="phone-hint">ارقام فارسی یا لاتین، با یا بدون کد کشور</span>
+                <span class="field-error" id="phone-error" data-error-for="phone" hidden></span>
+              </p>
+
+              <!-- موضوع درخواست -->
+              <p class="field">
+                <label class="field-label" for="requestType">
+                  موضوع درخواست <span class="req" aria-hidden="true">*</span>
+                </label>
+                <span class="select-wrap">
+                  <select
+                    class="input select"
+                    id="requestType"
+                    name="requestType"
+                    required
+                    aria-describedby="requestType-error"
+                    data-validate
+                  >
+                    <option value="" selected>یک گزینه را انتخاب کنید</option>
+                    {requestTypes.map((t) => <option value={t}>{t}</option>)}
+                  </select>
+                  <Icon name="chevron-down" size={18} class="select-chev" />
+                </span>
+                <span class="field-error" id="requestType-error" data-error-for="requestType" hidden></span>
+              </p>
+            </div>
+
+            <!-- متن پیام -->
+            <p class="field field--full">
+              <label class="field-label" for="message">
+                پیام یا جزئیات درخواست <span class="req" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                class="input textarea"
+                id="message"
+                name="message"
+                required
+                minlength="10"
+                maxlength="2000"
+                rows="6"
+                placeholder="لطفاً درخواست خود را با جزئیات کافی بنویسید؛ مثلاً نقش شما (دانش‌آموز، معلم، والدین)، بخش مرتبط در پلتفرم و شرح دقیق موضوع."
+                aria-describedby="message-hint message-error"
+                data-validate
+              ></textarea>
+              <span class="field-hint" id="message-hint">حداقل ۱۰ و حداکثر ۲۰۰۰ نویسه</span>
+              <span class="field-error" id="message-error" data-error-for="message" hidden></span>
+            </p>
+
+            <!-- ناحیهٔ وضعیت — برای صفحه‌خوان‌ها زنده اعلام می‌شود -->
+            <p
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              data-form-status
+              hidden
+            ></p>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary btn-submit" data-form-submit>
+                <Icon name="send" size={19} />
+                <span data-form-submit-label>ارسال درخواست</span>
+              </button>
+              <p class="consent">
+                <Icon name="lock" size={16} />
+                اطلاعاتی که وارد می‌کنید تنها برای بررسی و پاسخ به همین درخواست
+                استفاده می‌شود.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- ستون اطلاعات تماس -->
+        <aside class="info-col" aria-labelledby="contact-info-title">
+          <div class="info-card card-soft" data-reveal>
+            <h2 id="contact-info-title" class="block-title">
+              <Icon name="messages" size={20} />
+              راه‌های ارتباطی
+            </h2>
+            <p class="company-name">{site.company.name}</p>
+            <p class="company-role">توسعه‌دهندهٔ پلتفرم آموزشی {site.brand.schoolName}</p>
+
+            <ul class="channels">
+              {contactChannels.map((c) => (
+                <li class="channel">
+                  <span class="channel-ic"><Icon name={c.icon} size={19} /></span>
+                  <span class="channel-body">
+                    <span class="channel-label">{c.label}</span>
+                    {c.href ? (
+                      <a class="channel-value" href={c.href} dir={c.ltr ? 'ltr' : undefined}>
+                        {c.value}
+                      </a>
+                    ) : (
+                      <span class="channel-value static">{c.value}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="guide-card card-soft" data-reveal>
+            <h3 class="guide-title">
+              <Icon name="clipboard-check" size={18} />
+              برای پاسخ دقیق‌تر
+            </h3>
+            <ul class="guide-list">
+              <li><Icon name="check" size={16} /> نقش خود را بنویسید: دانش‌آموز، معلم یا والدین.</li>
+              <li><Icon name="check" size={16} /> بخش مرتبط در پلتفرم را مشخص کنید.</li>
+              <li><Icon name="check" size={16} /> شرح موضوع را کامل و روشن بنویسید.</li>
+              <li><Icon name="check" size={16} /> شماره تماس و ایمیل درست وارد کنید.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+  import '../scripts/contactForm.ts';
+</script>
+
+<style>
+  /* ── سرلوحهٔ صفحه ───────────────────────────────────────────────── */
+  .page-hero {
+    position: relative;
+    padding-block: calc(var(--header-h) + clamp(2.25rem, 5vw, 3.5rem))
+      clamp(1.5rem, 3vw, 2.5rem);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .page-hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .page-hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(110% 80% at 88% -20%, rgba(242, 193, 78, 0.22), transparent 58%),
+      radial-gradient(95% 80% at 4% 110%, rgba(59, 130, 246, 0.14), transparent 58%);
+  }
+  .page-hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 25%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 75% at 60% 25%, #000 25%, transparent 78%);
+  }
+
+  .page-hero-inner { max-width: 52rem; }
+
+  /* شناسهٔ سرلوحه — همان الگوی «hero-ident» در صفحهٔ اصلی */
+  .hero-ident {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+    color: var(--color-royal-700);
+  }
+  .hero-ident::before {
+    content: "";
+    inline-size: 1.75rem;
+    block-size: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-700));
+  }
+  .hero-ident :global(svg) { color: var(--color-gold-700); }
+
+  .page-title {
+    margin-block: 1rem 0;
+    color: var(--color-ink-950);
+    max-inline-size: 24ch;
+  }
+  .page-lead {
+    margin-block-start: clamp(1.1rem, 2.4vw, 1.5rem);
+    padding-block-start: clamp(1.1rem, 2.4vw, 1.5rem);
+    border-block-start: 1px solid var(--color-ink-200);
+    max-inline-size: 44rem;
+  }
+  .page-lead-strong { color: var(--color-ink-900); font-weight: 800; }
+  .page-lead-note {
+    margin-block-start: 0.85rem;
+    max-inline-size: 44rem;
+    font-size: 0.98rem;
+    color: var(--color-ink-500);
+    line-height: 1.85;
+  }
+
+  /* ── چیدمان بدنه ────────────────────────────────────────────────── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  /* ── کارت‌ها ────────────────────────────────────────────────────── */
+  .form-card,
+  .info-card,
+  .guide-card {
+    padding: clamp(1.35rem, 3.5vw, 2.25rem);
+  }
+
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight: 800;
+    color: var(--color-ink-950);
+  }
+  .block-title :global(svg) { color: var(--color-gold-600); flex-shrink: 0; }
+  .block-sub {
+    margin-block: 0.6rem 1.5rem;
+    font-size: 0.94rem;
+    color: var(--color-ink-500);
+    line-height: 1.8;
+  }
+
+  /* ── فرم ────────────────────────────────────────────────────────── */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+  .field--full { margin-block-start: 1.1rem; }
+
+  .field-label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-ink-800);
+  }
+  .req { color: var(--color-gold-700); }
+
+  .input {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-height: 3.1rem;
+    padding: 0.8rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-ink-900);
+    background: #fff;
+    border: 1px solid var(--color-ink-200);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .input::placeholder { color: var(--color-ink-400); }
+  .input:hover { border-color: var(--color-ink-300); }
+  .input:focus {
+    border-color: var(--color-gold-500);
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
+    outline: none;
+  }
+  /* فوکوس با صفحه‌کلید — هم‌راستا با حلقهٔ فوکوس سراسری */
+  .input:focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+  .input[aria-invalid="true"] {
+    border-color: #ef4444;
+    background: #fffafa;
+  }
+  .input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+  }
+
+  .textarea {
+    min-height: 9.5rem;
+    line-height: 1.85;
+    resize: vertical;
+    display: block;
+  }
+
+  /* انتخابگر با فلش سفارشی */
+  .select-wrap { position: relative; display: block; }
+  .select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.6rem;
+    cursor: pointer;
+  }
+  .select:invalid { color: var(--color-ink-400); }
+  .select-chev {
+    position: absolute;
+    inset-inline-end: 0.9rem;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    color: var(--color-ink-400);
+    pointer-events: none;
+  }
+
+  .field-hint { font-size: 0.82rem; color: var(--color-ink-500); }
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #b91c1c;
+  }
+  .field-error::before { content: "!"; font-weight: 900; }
+  /* «display» نویسندگی بر قاعدهٔ پیش‌فرض [hidden] مرورگر غلبه می‌کند؛
+     بنابراین پنهان‌سازی باید صریح باشد. */
+  .field-error[hidden] { display: none; }
+
+  /* ── وضعیت ارسال ───────────────────────────────────────────────── */
+  .form-status {
+    margin-block-start: 1.35rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.75;
+    border: 1px solid transparent;
+  }
+  .form-status[hidden] { display: none; }
+  .form-status[data-tone="info"] {
+    background: var(--color-royal-50);
+    border-color: var(--color-royal-100);
+    color: var(--color-royal-800);
+  }
+  .form-status[data-tone="success"] {
+    background: var(--color-sage-50);
+    border-color: var(--color-sage-100);
+    color: var(--color-sage-600);
+  }
+  .form-status[data-tone="error"] {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+  }
+
+  .form-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-block-start: 1.5rem;
+    padding-block-start: 1.4rem;
+    border-block-start: 1px solid var(--color-ink-100);
+  }
+  .btn-submit { align-self: flex-start; min-width: 12rem; }
+  .btn-submit[disabled] {
+    opacity: 0.62;
+    cursor: progress;
+    transform: none;
+    box-shadow: var(--shadow-soft-sm);
+  }
+  .btn-submit[disabled]:hover { transform: none; box-shadow: var(--shadow-soft-sm); }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--color-ink-500);
+    line-height: 1.75;
+    max-inline-size: 34rem;
+  }
+  .consent :global(svg) { color: var(--color-sage-600); flex-shrink: 0; margin-block-start: 0.15rem; }
+
+  /* تلهٔ ربات — خارج از دید، اما بدون display:none تا فرم استاندارد بماند */
+  .hp {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ── ستون اطلاعات ──────────────────────────────────────────────── */
+  .info-col { display: grid; gap: 1.25rem; }
+
+  .company-name {
+    margin-block-start: 1.1rem;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--color-ink-950);
+  }
+  .company-role {
+    margin-block-start: 0.25rem;
+    font-size: 0.88rem;
+    color: var(--color-ink-500);
+    line-height: 1.75;
+  }
+
+  .channels {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+    margin-block-start: 1.4rem;
+    padding-block-start: 1.4rem;
+    border-block-start: 1px solid var(--color-ink-100);
+  }
+  .channel { display: flex; align-items: flex-start; gap: 0.7rem; }
+  .channel-ic {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-xs);
+    background: linear-gradient(150deg, var(--color-royal-50), var(--color-gold-50));
+    color: var(--color-royal-800);
+    box-shadow: inset 0 0 0 1px var(--color-ink-100);
+  }
+  .channel-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .channel-label { font-size: 0.78rem; font-weight: 700; color: var(--color-ink-500); }
+  .channel-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--color-ink-900);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+  }
+  .channel-value[dir="ltr"] { unicode-bidi: isolate; }
+  a.channel-value:hover { color: var(--color-gold-700); }
+
+  .guide-card { background: var(--color-ink-50); }
+  .guide-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-ink-900);
+  }
+  .guide-title :global(svg) { color: var(--color-royal-700); flex-shrink: 0; }
+  .guide-list {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: 1rem;
+  }
+  .guide-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-ink-600);
+    line-height: 1.8;
+  }
+  .guide-list :global(svg) {
+    color: var(--color-sage-600);
+    flex-shrink: 0;
+    margin-block-start: 0.32rem;
+  }
+
+  /* ── واکنش‌گرایی — هم‌راستا با نقاط شکست موجود پروژه ─────────────── */
+  @media (min-width: 640px) {
+    .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .contact-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.75rem; }
+  }
+</style>

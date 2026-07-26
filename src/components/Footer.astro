@@ -3,14 +3,18 @@ import { site, currentYear } from '../config/site';
 import BrandMark from './BrandMark.astro';
 import Icon from './Icon.astro';
 
+/**
+ * لنگرهای بخش‌های صفحهٔ اصلی به‌صورت مسیرمحور (`/#id`) نوشته می‌شوند تا فوتر
+ * در همهٔ صفحه‌ها — از جمله /contact — درست کار کند.
+ * هر گزینهٔ ارتباطی به صفحهٔ مستقل /contact (فرم ارسال درخواست) می‌رود.
+ */
 const navCols = [
   {
     title: 'پلتفرم',
     links: [
-      { href: '#platform', label: 'دربارهٔ پلتفرم' },
-      { href: '#capabilities', label: 'امکانات' },
-      { href: '#benefits', label: 'مزایا' },
-      { href: '#preview', label: 'نگاهی به پلتفرم' },
+      { href: '/#capabilities', label: 'امکانات' },
+      { href: '/#benefits', label: 'مزایا' },
+      { href: '/#preview', label: 'نگاهی به پلتفرم' },
     ],
   },
   {
@@ -18,7 +22,8 @@ const navCols = [
     links: [
       { href: site.links.platform, label: 'ورود به پلتفرم' },
       { href: site.links.appDownload, label: 'دانلود اپلیکیشن' },
-      { href: '#audiences', label: 'راهنمای نقش‌ها' },
+      { href: '/#audiences', label: 'راهنمای نقش‌ها' },
+      { href: site.links.contact, label: 'ارتباط با ما' },
     ],
   },
 ];
@@ -34,16 +39,16 @@ const socials = [
     <div class="footer-top">
       <!-- برند + معرفی -->
       <div class="footer-brand">
-        <a href="#hero" class="brand" aria-label={`${site.brand.name} — خانه`}>
+        <a href="/" class="brand" aria-label={`${site.brand.name} — خانه`}>
           <BrandMark size={46} />
           <span class="brand-text">
             <span class="brand-name">{site.brand.name}</span>
-            <span class="brand-sub">پلتفرم آموزشی اختصاصی مدرسه سلام</span>
+            <span class="brand-sub">پلتفرم آموزشی اختصاصی مدرسه یاسین</span>
           </span>
         </a>
         <p class="footer-desc">
           تجربه‌ای یکپارچه و منظم برای یادگیری؛ ساخته‌شده برای دانش‌آموزان،
-          معلمان و والدین مدرسه سلام.
+          معلمان و والدین مدرسه یاسین.
         </p>
         <div class="footer-social">
           {socials.map((s) => (
@@ -68,11 +73,12 @@ const socials = [
 
       <!-- تماس -->
       <div class="footer-col">
-        <h3 class="footer-col-title">ارتباط با مدرسه</h3>
+        <h3 class="footer-col-title">ارتباط با توسعه دهنده</h3>
         <ul class="footer-contact">
-          <li><a href={site.contact.phoneHref} class="footer-link"><Icon name="phone" size={17} class="fc-ic" /><span>{site.contact.phone}</span></a></li>
+          <li><a href={site.contact.phoneHref} class="footer-link"><Icon name="phone" size={17} class="fc-ic" /><span dir="ltr" class="fc-tel">{site.contact.phone}</span></a></li>
           <li><a href={`mailto:${site.contact.email}`} class="footer-link"><Icon name="mail" size={17} class="fc-ic" /><span>{site.contact.email}</span></a></li>
           <li><span class="footer-link static"><Icon name="map-pin" size={17} class="fc-ic" /><span>{site.contact.address}</span></span></li>
+          <li><a href={site.links.contact} class="footer-link"><Icon name="send" size={17} class="fc-ic" /><span>ارسال درخواست از طریق فرم</span></a></li>
         </ul>
       </div>
     </div>
@@ -81,7 +87,7 @@ const socials = [
       <p class="copyright">
         © {currentYear} {site.brand.schoolName}. تمامی حقوق محفوظ است.
       </p>
-      <p class="footer-note">با ❤ برای آموزش، ساخته‌شده اختصاصی برای مدرسه سلام</p>
+      <p class="footer-note">با ❤ برای آموزش، محصولی از مرآت وینا پارسین</p>
     </div>
   </div>
 </footer>
@@ -123,6 +129,8 @@ const socials = [
   .footer-link.static { cursor: default; }
   .footer-link.static:hover { color: rgba(255,255,255,0.66); }
   .fc-ic { color: var(--color-gold-500); flex-shrink: 0; }
+  /* شمارهٔ تماس با ارقام فارسی، همیشه چپ‌به‌راست (قالب IR-Fa) */
+  .fc-tel { direction: ltr; unicode-bidi: isolate; }
   .footer-contact li { line-height: 1.5; }
 
   .footer-bottom {
